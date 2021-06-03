@@ -13,7 +13,7 @@ In order for classes to be unloaded, group them accordingly, and then the entire
 
 When making a class with a [`lookup`](https://docs.oracle.com/en/java/javase/16/docs/api/java.base/java/lang/invoke/MethodHandles.Lookup.html), the class is defined in the class loader of the lookup class, and so there's less control over class unloading, unless the class loader happens to be managed by Cojen itself. If the `lookup` was obtained from a class which was loaded by the system class loader, then the generated class almost certainly will never be unloaded.
 
-When testing that classes are being properly unloaded, be aware that soft references can cause classes to live longer even after running a full GC. Run with `-XX:SoftRefLRUPolicyMSPerMB=0` to allow soft references to be cleared more aggressively. Run with `-verbose:class` to observe class unloading.
+When testing that classes are being properly unloaded, be aware that soft references can cause seemingly unloaded classes to remain even after running a full GC. Run with `-XX:SoftRefLRUPolicyMSPerMB=0` to allow soft references to be cleared more aggressively. Run with `-verbose:class` to observe class unloading.
 
 
 
