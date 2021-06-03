@@ -1,3 +1,3 @@
 Welcome to the Maker wiki!
 
-[Errors](https://github.com/cojen/Maker/wiki/Errors)
+[Coding errors](https://github.com/cojen/Maker/wiki/Errors)
