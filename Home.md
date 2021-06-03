@@ -1,3 +1,3 @@
 Welcome to the Maker wiki!
 
-[Errors](../Errors)
+[Errors](https://github.com/cojen/Maker/wiki/Errors)
