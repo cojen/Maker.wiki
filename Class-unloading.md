@@ -1,4 +1,4 @@
-In theory, any Java class can be unloaded when it's no longer referenced by anything, and the unloading is performed during garbage collection. In practice classes tend to live for much longer than expected, for two reasons:
+In theory, any Java class can be unloaded when it's no longer referenced by anything, and the unloading is performed during garbage collection. In practice, classes tend to live for much longer than expected for two reasons:
 
 - Static initializers
 - Strong references within the class loader
