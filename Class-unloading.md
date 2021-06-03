@@ -3,7 +3,7 @@ In theory, any Java class can be unloaded when it's no longer referenced by anyt
 - Static initializers
 - Strong references within the class loader
 
-Because a static initializer can have side effects, unloading a class and then loading it back in later might cause the side effect to be applied multiple times. This is mainly a problem when loading classes from jars or the file system. For classes which are dynamically generated, such side effects can be avoided by not defining them it the first place.
+Because a static initializer can have side effects, unloading a class and then loading it back in later might cause the side effect to be applied multiple times. This is mainly a problem when loading classes from jars or the file system, but for classes which are dynamically generated, such side effects can be avoided by not defining them it the first place.
 
 Even still, classes cannot be unloaded until its class loader isn't strongly referenced by anything. This is because the class loader contains strong references to all of its classes. As a result, a reference to any class in the class loader prevents all of them from being unloaded.
 
