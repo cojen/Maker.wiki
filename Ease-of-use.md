@@ -1,4 +1,4 @@
-The primary goal of Cojen/Maker is to make code generation with the JVM much easier, and without comprising functionality.
+The primary goal of Cojen/Maker is to make code generation easy, but without comprising any JVM functionality.
 
 The Apache Commons BCEL project contains a HelloWorld example which generates the following Java code:
 
