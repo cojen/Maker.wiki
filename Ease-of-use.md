@@ -25,6 +25,7 @@ This uses Cojen/Maker to generate and directly run the example:
 
 ```java
     public static void main(String[] argv) throws Exception {
+        // Begin making the class with an automatic name, since it will run directly.
         ClassMaker cm = ClassMaker.begin().public_();
 
         // Begin making the 'main' method.
@@ -185,3 +186,5 @@ For comparison, this is the BCEL code which generates the example and writes it 
         }
     }
 ```
+
+It should be apparent that the BCEL example is much larger because it requires explicit JVM instructions and operand stack manipulation. With Cojen/Maker, this complexity is completely hidden, and this makes it much easier to use.
