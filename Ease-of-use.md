@@ -64,7 +64,7 @@ This uses Cojen/Maker to generate and directly run the example:
     }
 ```
 
-For comparison, What follows is the BCEL code which generates the example and writes it to a file. It should be apparent that the code is much larger because it requires explicit JVM instructions and operand stack manipulation. Cojen/Maker is easier because this complexity is completely hidden.
+For comparison, what follows is the BCEL code which generates the example and writes it to a file. It should be apparent that the code is much larger because it requires explicit JVM instructions and operand stack manipulation. Cojen/Maker is easier because this complexity is completely hidden.
 
 ```java
     public static void main(final String[] argv) {
