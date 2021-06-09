@@ -21,7 +21,7 @@ public class HelloWorld {
 }
 ```
 
-This uses Cojen/Maker to generate and directly run the example:
+Using Cojen/Maker to generate and directly run the example:
 
 ```java
     public static void main(String[] argv) throws Exception {
