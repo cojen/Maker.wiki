@@ -11,4 +11,4 @@ If an alternative name can be conceived of which is simple and conveys the same 
 - `implement` &mdash; doesn't conflict with `implements`
 - `instanceOf` &mdash; doesn't conflict  with `instanceof`
 
-As of Java 10, `var` can be used for type inference, but it isn't defined as a reserved word. For this reason, the method for creating new local variables is named `var` and it doesn't conflict.
+As of Java 10, `var` can be used for type inference, but it's not defined as a reserved word. For this reason, the method for creating new local variables is named `var` and it doesn't conflict.
