@@ -17,4 +17,4 @@ thisModule.addExports("my.app.impl", thatModule);
 thisModule.addExports(..., thatModule);
 ```
 
-It's only necessary to add exports once for a given `ClassLoader` instance, but there's no harm in doing so redundantly. Doing so avoids problems in case the expected `ClassLoader` changes.
+It's only necessary to add exports once for a given `ClassLoader` instance, but there's no harm in doing so redundantly. It prevents problems in case the expected `ClassLoader` changes.
