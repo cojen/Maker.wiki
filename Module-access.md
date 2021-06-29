@@ -3,7 +3,7 @@ Sometimes it's necessary for a dynamically generated class to have access to pac
 To enable access to these packages when using the module system, the class which is generating the new class must add module exports beforehand.
 
 ```java
-// The maker for the code being generated.
+// The maker for the class being generated.
 ClassMaker cm = ...
 
 // Obtain the module of the class which is generating the new class.
