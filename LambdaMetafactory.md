@@ -57,7 +57,7 @@ The following code generates a complete class which can run the example.
         MethodType mt = MethodType.methodType(void.class);
         var implMethod = mm.this_().methodHandle(null, "lambda$hello$0");
         var bootstrap = mm.var(LambdaMetafactory.class).indy("metafactory", mt, implMethod, mt);
-        // Note: Extra params needed if lambda implementation method isn't static.
+        // Note: Extra params are needed if lambda implementation method isn't static.
         var function = bootstrap.invoke(Runnable.class, "run"); // , null, mm.this_());
 
         // Invoke the Runnable function.
