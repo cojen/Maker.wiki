@@ -18,8 +18,8 @@ The Java compiler [desugars](https://cr.openjdk.java.net/~briangoetz/lambda/lamb
 
 ```java
     public void hello() {
-        // Invoke a dynamically generated method named "run", which returns a Runnable,
-        // and is bootstrapped by LambdaMetafactory. One of the bootstrap parameters
+        // Use LambdaMetafactory to define an implementation of Runnable, which
+        // is then passed to the exec method. One of the bootstrap parameters
         // refers to the generated "lambda$hello$0" method.
         exec(InvokeDynamic #0:run:()Ljava/lang/Runnable;)
     }
