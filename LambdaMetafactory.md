@@ -39,23 +39,23 @@ The following code generates a complete class which can run the example.
 
         // Define a private "exec" method which takes a Runnable.
         {
-            MethodMaker mm = cm.addMethod(null, "exec", Runnable.class).private_();
+            MethodMaker mm = cm.addMethod(void.class, "exec", Runnable.class).private_();
             mm.param(0).invoke("run");
         }
 
         // Define a private "desugared" lambda implementation method.
         {
-            MethodMaker mm = cm.addMethod(null, "lambda$hello$0").private_().static_();
+            MethodMaker mm = cm.addMethod(void.class, "lambda$hello$0").private_().static_();
             mm.var(System.class).field("out").invoke("println", "hello, world");
         }
 
         // Define a public method which invokes a lambda function...
 
-        MethodMaker mm = cm.addMethod(null, "hello").public_();
+        MethodMaker mm = cm.addMethod(void.class, "hello").public_();
 
         // LambdaMetafactory stuff...
         MethodType mt = MethodType.methodType(void.class);
-        var implMethod = mm.this_().methodHandle(null, "lambda$hello$0");
+        var implMethod = mm.this_().methodHandle(void.class, "lambda$hello$0");
         var bootstrap = mm.var(LambdaMetafactory.class).indy("metafactory", mt, implMethod, mt);
         // Note: Extra params are needed if lambda implementation method isn't static.
         var function = bootstrap.invoke(Runnable.class, "run"); // , null, mm.this_());
