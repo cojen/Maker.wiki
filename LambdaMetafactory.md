@@ -20,7 +20,7 @@ The Java compiler [desugars](https://cr.openjdk.java.net/~briangoetz/lambda/lamb
     public void hello() {
         // Use LambdaMetafactory to define an implementation of Runnable, which
         // is then passed to the exec method. One of the bootstrap parameters
-        // refers to the generated "lambda$hello$0" method.
+        // refers to the generated "lambda$hello$0" delegate method.
         exec(InvokeDynamic #0:run:()Ljava/lang/Runnable;)
     }
 
