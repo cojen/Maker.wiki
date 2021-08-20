@@ -5,7 +5,7 @@ It's possible to make classes which the virtual machine rejects, resulting in a 
 - `IncompatibleClassChangeError` &mdash; caused by failing to implement an abstract method, or by trying to access an inaccessible class member
 - `VerifyError` &mdash; the code in a method body is broken
 
-With the `MethodMaker` it's almost impossible to define code which can throw a `VerifyError`. The notable exception is when attempting to access a variable which hasn't been assigned yet:
+With the `MethodMaker` it's almost impossible to define code which can throw a `VerifyError`. One notable exception is when attempting to access a variable which hasn't been assigned yet:
 
 ```java
     ClassMaker cm = ClassMaker.begin();
@@ -37,4 +37,6 @@ Exception Details:
 The `VerifyError` tends to produce a ton of extra information, and this makes it look much scarier than it actually is. Try to find an execution path in the code which accesses a local variable that hasn't been definitely assigned.
 
 Java compilers perform definite assignment analysis, and so a `VerifyError` isn't possible unless the compiler is defective. Although Cojen could perform definite assignment analysis too, it's redundant and adds overhead when making classes at runtime. A front end compiler which uses Cojen should perform it's own definite assignment analysis or prevent assignment problems in the first place.
+
+Another type of `VerifyError` can be caused by a constructor which doesn't call a `super` or `this` method.
 
