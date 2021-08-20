@@ -38,5 +38,5 @@ The `VerifyError` tends to produce a ton of extra information, and this makes it
 
 Java compilers perform definite assignment analysis, and so a `VerifyError` isn't possible unless the compiler is defective. Although Cojen could perform definite assignment analysis too, it's redundant and adds overhead when making classes at runtime. A front end compiler which uses Cojen should perform it's own definite assignment analysis or prevent assignment problems in the first place.
 
-Another type of `VerifyError` can be caused by a constructor which doesn't call a `super` or `this` method.
+Another type of `VerifyError` can be caused by a constructor which doesn't call a `super` or `this` method. If the constructor has no parameters and has no method body, the `MethodMaker` automatically calls the super constructor.
 
