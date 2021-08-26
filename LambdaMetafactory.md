@@ -39,7 +39,7 @@ The following code generates a complete class which can run the example.
 
         // Define a private "exec" method which takes a Runnable.
         {
-            MethodMaker mm = cm.addMethod(void.class, "exec", Runnable.class).private_();
+            MethodMaker mm = cm.addMethod(void.class, "exec", Runnable.class).private_().static_();
             mm.param(0).invoke("run");
         }
 
