@@ -34,7 +34,7 @@ Exception Details:
     0000000: 1aac
 ```
 
-The `VerifyError` tends to produce a ton of extra information, and this makes it look much scarier than it actually is. Try to find an execution path in the code which accesses a local variable that hasn't been definitely assigned.
+The `VerifyError` tends to produce a ton of extra information, and this makes it look much scarier than it actually is. Try to find an execution path in the code which accesses a local variable that hasn't been definitely assigned. One way to help eliminate the error is to call the [`clear`](https://cojen.github.io/Maker/javadoc/org.cojen.maker/org/cojen/maker/Variable.html#clear()) method when defining variables, to ensure that they're definitely assigned to something.
 
 Java compilers perform definite assignment analysis, and so a `VerifyError` isn't possible unless the compiler is defective. Although Cojen could perform definite assignment analysis too, it's redundant and adds overhead when making classes at runtime. A front end compiler which uses Cojen should perform it's own definite assignment analysis or prevent assignment problems in the first place.
 
