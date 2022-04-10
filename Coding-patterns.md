@@ -194,7 +194,7 @@ MethodMaker mm = ...
 Label tryStart = mm.label().here();
 Label cont = mm.label();
 <code>
-mm.goto(cont); // branch past the handler
+mm.goto_(cont); // branch past the handler
 Label tryEnd = mm.label().here();
 var e = mm.catch_(tryStart, tryEnd, Exception.class);
 <handler code>
