@@ -192,7 +192,7 @@ With BCEL:
 With ASM:
 
 ```java
-    public static void main(String[] args) throws Throwable {
+    public static void main(String[] argv) throws Exception {
         ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_MAXS | ClassWriter.COMPUTE_FRAMES);
 
         cw.visit(V12, ACC_PUBLIC | ACC_SUPER, "maker/HelloWorld", null, "java/lang/Object", null);
@@ -252,9 +252,7 @@ With ASM:
         byte[] bytes = cw.toByteArray();
 
         // Load the class and invoke the main method.
-        var lookup = MethodHandles.lookup();
-        Class<?> clazz = lookup.defineClass(bytes);
-        MethodHandle mh = lookup.findStatic(clazz, "main", MethodType.methodType(void.class, String[].class));
-        mh.invokeExact(new String[0]);
+        Class<?> clazz = MethodHandles.lookup().defineClass(bytes);
+        clazz.getMethod("main", String[].class).invoke(null, (Object) argv);
     }
 ```
