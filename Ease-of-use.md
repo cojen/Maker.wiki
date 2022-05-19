@@ -188,3 +188,73 @@ With BCEL:
         }
     }
 ```
+
+With ASM:
+
+```java
+    public static void main(String[] args) throws Throwable {
+        ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_MAXS | ClassWriter.COMPUTE_FRAMES);
+
+        cw.visit(V12, ACC_PUBLIC | ACC_SUPER, "maker/HelloWorld", null, "java/lang/Object", null);
+
+        // Add the default constructor.
+        MethodVisitor mv = cw.visitMethod(ACC_PUBLIC, "<init>", "()V", null, null);
+        mv.visitVarInsn(ALOAD, 0);
+        mv.visitMethodInsn(INVOKESPECIAL, "java/lang/Object", "<init>", "()V", false);
+        mv.visitInsn(RETURN);
+        mv.visitMaxs​(0, 0);
+
+        // Add the main method.
+        mv = cw.visitMethod(ACC_PUBLIC | ACC_STATIC, "main", "([Ljava/lang/String;)V", null, null);
+        Label tryStart = new Label();
+        Label tryEnd = new Label();
+        Label tryHandler = new Label();
+        mv.visitTryCatchBlock(tryStart, tryEnd, tryHandler, "java/io/IOException");
+        mv.visitTypeInsn(NEW, "java/io/BufferedReader");
+        mv.visitInsn(DUP);
+        mv.visitTypeInsn(NEW, "java/io/InputStreamReader");
+        mv.visitInsn(DUP);
+        mv.visitFieldInsn(GETSTATIC, "java/lang/System", "in", "Ljava/io/InputStream;");
+        mv.visitMethodInsn(INVOKESPECIAL, "java/io/InputStreamReader", "<init>", "(Ljava/io/InputStream;)V", false);
+        mv.visitMethodInsn(INVOKESPECIAL, "java/io/BufferedReader", "<init>", "(Ljava/io/Reader;)V", false);
+        mv.visitVarInsn(ASTORE, 1);
+        mv.visitInsn(ACONST_NULL);
+        mv.visitVarInsn(ASTORE, 2);
+        mv.visitLabel(tryStart);
+        mv.visitFieldInsn(GETSTATIC, "java/lang/System", "out", "Ljava/io/PrintStream;");
+        mv.visitLdcInsn("Please enter your name> ");
+        mv.visitMethodInsn(INVOKEVIRTUAL, "java/io/PrintStream", "print", "(Ljava/lang/String;)V", false);
+        mv.visitVarInsn(ALOAD, 1);
+        mv.visitMethodInsn(INVOKEVIRTUAL, "java/io/BufferedReader", "readLine", "()Ljava/lang/String;", false);
+        mv.visitVarInsn(ASTORE, 2);
+        mv.visitLabel(tryEnd);
+        Label label3 = new Label();
+        mv.visitJumpInsn(GOTO, label3);
+        mv.visitLabel(tryHandler);
+        mv.visitVarInsn(ASTORE, 3);
+        mv.visitFieldInsn(GETSTATIC, "java/lang/System", "out", "Ljava/io/PrintStream;");
+        mv.visitVarInsn(ALOAD, 3);
+        mv.visitMethodInsn(INVOKEVIRTUAL, "java/io/PrintStream", "println", "(Ljava/lang/Object;)V", false);
+        mv.visitInsn(RETURN);
+        mv.visitLabel(label3);
+        mv.visitFieldInsn(GETSTATIC, "java/lang/System", "out", "Ljava/io/PrintStream;");
+        mv.visitVarInsn(ALOAD, 2);
+        mv.visitInvokeDynamicInsn("makeConcatWithConstants", "(Ljava/lang/String;)Ljava/lang/String;",
+                                  new Handle(H_INVOKESTATIC, "java/lang/invoke/StringConcatFactory",
+                                             "makeConcatWithConstants",
+                                             "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;",
+                                             false),
+                                  new Object[]{"Hello, \u0001"});
+        mv.visitMethodInsn(INVOKEVIRTUAL, "java/io/PrintStream", "println", "(Ljava/lang/String;)V", false);
+        mv.visitInsn(RETURN);
+        mv.visitMaxs​(0, 0);
+
+        byte[] bytes = cw.toByteArray();
+
+        // Load the class and invoke the main method.
+        var lookup = MethodHandles.lookup();
+        Class<?> clazz = lookup.defineClass(bytes);
+        MethodHandle mh = lookup.findStatic(clazz, "main", MethodType.methodType(void.class, String[].class));
+        mh.invokeExact(new String[0]);
+    }
+```
