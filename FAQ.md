@@ -1,6 +1,6 @@
 ## Q: How can I define a mutually recursive function?
 
-If function "a" calls function "b" which then calls function "a", then one or both of the functions must be declared before they are defined. Otherwise an `IllegalStateException` is thrown because the dependent function cannot be found.
+If function "a" calls function "b" which then calls function "a", then both of the functions must be declared before they are defined. Otherwise an `IllegalStateException` is thrown because the dependent function cannot be found.
 
 ```java
     // Declare both functions before defining any code.
