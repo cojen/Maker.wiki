@@ -1,4 +1,4 @@
-The primary goal of Cojen/Maker is to make code generation easy, but without compromising any JVM functionality. Also see [JEP-8280389](https://github.com/cojen/Maker/wiki/JEP-8280389).
+The primary goal of Cojen/Maker is to make code generation easy, but without compromising any JVM functionality.
 
 The Apache Commons BCEL project contains a HelloWorld example which generates the following Java code:
 
@@ -256,3 +256,5 @@ With ASM:
         clazz.getMethod("main", String[].class).invoke(null, (Object) argv);
     }
 ```
+
+ Also see [JEP-8280389](https://github.com/cojen/Maker/wiki/JEP-8280389).
