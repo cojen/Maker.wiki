@@ -40,5 +40,5 @@ Another option is to inspect the generated class by running Java with `-Dorg.coj
 
 Java front-end compilers perform definite assignment analysis, and so a `VerifyError` isn't possible unless the compiler is defective. Although Cojen could perform definite assignment analysis too, it's redundant and adds overhead when making classes at runtime. A front-end compiler which uses Cojen should perform it's own definite assignment analysis, or else prevent assignment problems in the first place.
 
-Another type of `VerifyError` can be caused by a constructor which doesn't call a `super` or `this` method. If the constructor has no parameters and has no method body, the `MethodMaker` automatically calls the super constructor.
+Another type of `VerifyError` can be caused by a constructor which doesn't call a `super` or `this` method. Note that if the constructor has no parameters and has no method body, the `MethodMaker` automatically calls the super constructor.
 
