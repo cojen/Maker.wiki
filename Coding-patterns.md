@@ -190,9 +190,8 @@ When implementing a `catch` block, it's important that the handled code doesn't 
 ```java
 MethodMaker mm = ...
 Label tryStart = mm.label().here();
-Label cont = mm.label();
 <code>
-mm.goto_(cont); // branch past the handler
+Label cont = mm.label().mm.goto_(); // branch past the handler
 Label tryEnd = mm.label().here();
 var e = mm.catch_(tryStart, tryEnd, Exception.class);
 <handler code>
