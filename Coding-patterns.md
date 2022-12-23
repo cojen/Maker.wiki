@@ -47,14 +47,13 @@ else_.here();
 cont.here();
 ```
 
-The original `if` condition can remain the same, but then the code sections must be flipped:
+The original `if` condition can also remain the same, but then the code sections must be flipped:
 
 ```java
 Label then = mm.label();
-Label cont = mm.label();
 a.ifLt(b, then);
 <more code>
-mm.goto_(cont);
+Label cont = mm.label().goto_();
 then.here();
 <code>
 cont.here();
