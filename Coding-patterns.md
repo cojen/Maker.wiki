@@ -39,10 +39,9 @@ MethodMethod mm = ...
 Variable a, b = ...
 
 Label else_ = mm.label();
-Label cont = mm.label();
 a.ifGe(b, else_); // flipped from < to >=
 <code>
-mm.goto_(cont);
+Label cont = mm.label().goto_();
 else_.here();
 <more code>
 cont.here();
