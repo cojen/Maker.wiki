@@ -198,7 +198,7 @@ var e = mm.catch_(tryStart, tryEnd, Exception.class);
 cont.here();
 ```
 
-An easier method can be used which uses a callback:
+An easier technique can be used which uses a callback:
 
 ```java
 MethodMaker mm = ...
