@@ -9,7 +9,7 @@ A class which consists solely of static methods and fields doesn't need a constr
 cm.addConstructor().public_();
 ```
 
-A constructor must call the `super` or `this` constructor exactly once in the code body, or else class generation will fail. If no explicit call is made, a call to `super()` is inserted automatically, which is why the above example works (assuming the superclass has a no-arg constructor).
+A constructor must call the `super` or `this` constructor exactly once in the code body, or else class generation will fail. If the constructor has defined no code, and it has no arguments, a call to `super()` is inserted automatically. This is why the above example works, assuming that the super class also has a no-arg constructor.
 
 This example shows explicit calls to the `super` or `this` constructor:
 
