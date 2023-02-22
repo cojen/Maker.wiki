@@ -14,7 +14,7 @@ Consider this Java code which invokes a lambda function:
     }
 ```
 
-The Java compiler [desugars](https://cr.openjdk.java.net/~briangoetz/lambda/lambda-translation.html#:~:text=of%20the%20lambda%20factory%20is%20a%20standardized%20method,be%20converted%2C%20a%20method%20handle%20for%20the%20) the `hello` method into this:
+The Java compiler [desugars](https://cr.openjdk.org/~briangoetz/lambda/lambda-translation.html) the `hello` method into this:
 
 ```java
     public void hello() {
