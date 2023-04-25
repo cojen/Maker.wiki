@@ -83,6 +83,73 @@ then.here();
 cont.here();
 ```
 
+Short-circuit logical operations
+====
+
+The `&&` and `||` operators are implemented by converting the code to a goto-based form. For example:
+
+```java
+if (a > 10 && a < 20) {
+    <code>
+}
+<more code>
+```
+
+Transform this into the following pseudo code first:
+
+```java
+if (a <= 10) goto nomatch;
+if (a >= 20) goto nomatch;
+<code>
+nomatch:
+<more code>
+```
+
+The code is generated like so:
+
+```java
+Label nomatch = mm.label();
+aVar.ifLe(10, nomatch);
+aVar.ifGe(20, nomatch);
+<code>
+nomatch.here();
+<more code>
+```
+
+Implementing the `||` operator can be performed by using De Morgan's laws to convert the expression into using the `&&` operator, or it can be done with a different goto pattern. For example:
+
+```java
+if (a == 10 || a == 20) {
+    <code>
+}
+<more code>
+```
+
+Here's the pseudo code:
+
+```java
+if (a == 10) goto match;
+if (a == 20) goto match;
+goto cont;
+match.here();
+<code>
+cont:
+<more code>
+```
+
+The code is generated like so:
+
+```java
+Label match = mm.label();
+aVar.ifEq(10, match);
+aVar.ifEq(20, match);
+Label cont = mm.label().goto_();
+match.here();
+<code>
+cont.here();
+<more code>
+```
+
 Loops
 =====
 
