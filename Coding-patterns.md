@@ -131,7 +131,7 @@ Here's the pseudo code:
 if (a == 10) goto match;
 if (a == 20) goto match;
 goto cont;
-match.here();
+match:
 <code>
 cont:
 <more code>
