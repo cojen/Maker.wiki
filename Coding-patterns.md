@@ -153,7 +153,7 @@ cont.here();
 Loops
 =====
 
-Infinite loops always follow the same basic pattern.
+Generic loops always follow the same basic pattern.
 
 ```java
 while (true) {
@@ -187,7 +187,7 @@ while (a < b) {
 }
 ```
 
-This is similar to the simple loop, but with a flipped condition and one code section:
+This is similar to the generic loop, but with a flipped condition and one code section:
 
 
 ```java
