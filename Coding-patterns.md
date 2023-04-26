@@ -153,7 +153,7 @@ cont.here();
 Loops
 =====
 
-Loops always follow the same basic pattern.
+Infinite loops always follow the same basic pattern.
 
 ```java
 while (true) {
