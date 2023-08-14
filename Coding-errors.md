@@ -1,7 +1,7 @@
 It's possible to make classes which the virtual machine rejects, resulting in a `LinkageError` of some kind:
 
 - `BootstrapMethodError` &mdash; caused by an indy/condy bootstrap method which fails to produce a valid result
-- `ClassFormatError` &mdash; caused by an illegal name or too many method parameters
+- `ClassFormatError` &mdash; caused by an illegal name, too many method parameters, or an invalid exception handler range
 - `ExceptionInInitializerError` &mdash; caused by an exception throwing out from a static initializer
 - `IncompatibleClassChangeError` &mdash; caused by failing to implement an abstract method, or by trying to access an inaccessible class member
 - `VerifyError` &mdash; the code in a method body is broken
