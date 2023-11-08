@@ -17,5 +17,5 @@ When testing that classes are being properly unloaded, be aware that soft refere
 
 ### Hidden classes
 
-Hidden classes are special in that they can be unloaded even when its class loader is still strongly referenced. Although convenient, this does have some caveats. Hidden classes cannot directly refer to other hidden classes by name, because they don't have names. To be referenced, the hidden class must implement a named interface or class, or in some cases a `MethodHandle` can be used.
+Hidden classes are special in that they can be unloaded even when its class loader is still strongly referenced. Although convenient, this does have some caveats. Classes cannot directly refer to hidden classes by name, because hidden classes don't have names. To be referenced, the hidden class must implement a named interface or class, or in some cases a `MethodHandle` can be used.
 
