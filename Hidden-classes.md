@@ -1,6 +1,6 @@
 A class can be defined as [_hidden_](https://cojen.github.io/Maker/javadoc/org.cojen.maker/org/cojen/maker/ClassMaker.html#finishHidden()), which means that:
 * It doesn't appear in stack traces.
-* It can be unloaded when no longer referenced, even when its [`ClassLoader`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ClassLoader.html) is still referenced.
+* It can be [unloaded](https://github.com/cojen/Maker/wiki/Class-unloading) when no longer referenced, even when its [`ClassLoader`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ClassLoader.html) is still referenced.
 * Other classes cannot reference the hidden class by name.
 
 The most useful aspect of hidden classes is the unloading behavior, but the name referencing restriction is unfortunate. This means that hidden classes cannot be extended, and they cannot appear in the field, method, or constructor signatures of another class. Direct access to hidden class members isn't possible, because doing so requires that a class name be provided, but hidden classes don't really have names.
