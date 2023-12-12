@@ -44,7 +44,7 @@ a.ifLt(b, () -> {
 });
 ```
 
-The more generic technique requires the use of explicit labels, which requires that the `if` condition be flipped:
+The more generic technique uses explicit labels, which requires that the `if` condition be flipped:
 
 ```java
 Label else_ = mm.label();
