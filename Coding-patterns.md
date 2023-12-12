@@ -33,12 +33,20 @@ if (a < b) {
 }
 ```
 
-The key here is to flip the `if` condition:
+The easiest way to generate this is to use a convenience method which relies on a lambda function:
 
 ```java
 MethodMethod mm = ...
 Variable a, b = ...
 
+a.ifLt(b, () -> {
+    <code>
+});
+```
+
+The more generic technique requires the use of explicit labels, which requires that the `if` condition be flipped:
+
+```java
 Label else_ = mm.label();
 a.ifGe(b, else_); // flipped from < to >=
 <code>
@@ -55,13 +63,22 @@ if (a < b) {
     <more code>
 }
 ```
-
-The flipped `if` condition pattern can be used here too:
+Like the regular `if` statement, a convenience method can be used which relies on lambda functions:
 
 ```java
 MethodMethod mm = ...
 Variable a, b = ...
 
+a.ifLt(b, () -> {
+    <code>
+}, () -> {
+    <more code>
+});
+```
+
+When using explicit labels, the flipped `if` condition pattern can be used here too:
+
+```java
 Label else_ = mm.label();
 a.ifGe(b, else_); // flipped from < to >=
 <code>
@@ -71,7 +88,7 @@ else_.here();
 cont.here();
 ```
 
-The original `if` condition can also remain the same, but then the code sections must be flipped:
+The original `if` condition can also remain the same, but then the code sections must be swapped:
 
 ```java
 Label then = mm.label();
@@ -325,10 +342,7 @@ Variable lock, a, b = ...
 lock.invoke("lock");
 Label tryStart = mm.label().here();
 <code>
-Label cont = mm.label();
-a.ifGe(b, cont);
-mm.return_();
-cont.here();
+a.ifLt(b, () -> mm.return_());
 <more code>
 mm.finally_(tryStart, () -> lock.invoke("unlock"));
 ```
