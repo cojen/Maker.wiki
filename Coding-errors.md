@@ -6,7 +6,7 @@ It's possible to make classes which the virtual machine rejects, resulting in a 
 - `IncompatibleClassChangeError` &mdash; caused by failing to implement an abstract method, or by trying to access an inaccessible class member
 - `VerifyError` &mdash; the code in a method body is broken
 
-With `MethodMaker` it's almost impossible to define code which can throw a `VerifyError`. One notable exception is when attempting to access a variable which hasn't been assigned yet:
+With `MethodMaker` it's almost impossible to define code which can throw a `VerifyError`. One notable exception is when attempting to access a variable which hasn't been assigned yet:  _(Note: As of version 2.5.7, an IllegalStateException is thrown instead)_
 
 ```java
     ClassMaker cm = ClassMaker.begin();
