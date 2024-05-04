@@ -6,13 +6,24 @@ It's possible to make classes which the virtual machine rejects, resulting in a 
 - `IncompatibleClassChangeError` &mdash; caused by failing to implement an abstract method, or by trying to access an inaccessible class member
 - `VerifyError` &mdash; the code in a method body is broken
 
-With `MethodMaker` it's almost impossible to define code which can throw a `VerifyError`. One notable exception is when attempting to access a variable which hasn't been assigned yet:  _(Note: As of version 2.5.7, an IllegalStateException is thrown instead)_
+With `MethodMaker` it's almost impossible to define code which can throw a `VerifyError`. One notable exception is when attempting to access a variable which hasn't been assigned yet:
 
 ```java
     ClassMaker cm = ClassMaker.begin();
     MethodMaker mm = cm.addMethod(int.class, "test").public_().static_();
+
     var v1 = mm.var(int.class);
-    mm.return_(v1); // v1 hasn't been assigned yet!
+
+    Label start = mm.label().here();
+    //v1.set(1);
+    Label done = mm.label().goto_();
+    mm.catch_(start, Throwable.class, ex -> {
+        v1.set(2);
+    });
+
+    done.here();
+    mm.return_(v1); // v1 isn't guaranteed to have been assigned
+
     var clazz = cm.finish();
     clazz.getMethod("test").invoke(null);
 ```
@@ -23,16 +34,21 @@ When running the above example:
 Exception in thread "main" java.lang.VerifyError: Bad local variable type
 Exception Details:
   Location:
-    org/cojen/maker/ClassMaker-8.test()I @0: iload_0
+    org/cojen/maker/ClassMaker-9.test()I @6: iload_0
   Reason:
     Type top (current frame, locals[0]) is not assignable to integer
   Current Frame:
-    bci: @0
+    bci: @6
     flags: { }
     locals: { }
     stack: { }
   Bytecode:
-    0000000: 1aac
+    0000000: a700 0657 053b 1aac
+  Exception Handler Table:
+    bci [0, 3] => handler: 3
+  Stackmap Table:
+    same_locals_1_stack_item_frame(@3,Object[#6])
+    same_frame(@6)
 ```
 
 The `VerifyError` tends to produce a ton of extra information, and this makes it look much scarier than it actually is. Try to find an execution path in the code which accesses a local variable that hasn't been definitely assigned. One way to help eliminate the error is to call the [`clear`](https://cojen.github.io/Maker/javadoc/org.cojen.maker/org/cojen/maker/Variable.html#clear()) method when defining variables, to ensure that they're definitely assigned to something.
