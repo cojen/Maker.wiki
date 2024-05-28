@@ -364,9 +364,11 @@ skip.here();
 mm.return_(a);
 ```
 
-The above code causes a `VerifyError` because there's two `a` variables, which aren't guaranteed
-to be assigned for all execution paths. By declaring the variables as final, the original code
-won't compile, and the correct version is:
+The above code produces this exception when the class is finished: `java.lang.IllegalStateException: Accessing an unassigned variable: type=int`
+
+This is caused by the creation of two `a` variables, which aren't guaranteed to be assigned for all execution paths. Older versions of the library didn't detect the problem, and instead a `VerifyError` is thrown when the class is loaded.
+
+By declaring the variables as final, the original code won't compile, and the correct version is:
 
 ```java
 MethodMaker mm = ...
