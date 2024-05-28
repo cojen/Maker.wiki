@@ -364,7 +364,11 @@ skip.here();
 mm.return_(a);
 ```
 
-The above code produces this exception when the class is finished: `java.lang.IllegalStateException: Accessing an unassigned variable: type=int`
+The above code produces this exception when the class is finished:
+
+```
+java.lang.IllegalStateException: Accessing an unassigned variable: type=int, name=null (method: "test")
+```
 
 This is caused by the creation of two `a` variables, which aren't guaranteed to be assigned for all execution paths. Older versions of the library didn't detect the problem, and instead a `VerifyError` is thrown when the class is loaded.
 
