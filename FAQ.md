@@ -6,7 +6,7 @@ Run with the `-Dorg.cojen.maker.ClassMaker.DEBUG=true` command line option. It p
 ClassMaker writing to /tmp/ClassMaker/org.cojen.maker.ClassMaker-1(0).class
 ```
 
-If the class isn't abstract but it still has abstract methods, the message reports which methods still need to be implemented.
+If the class isn't abstract but it still has abstract methods, the message also reports which methods still need to be implemented.
 
 ```
 ClassMaker writing to /tmp/ClassMaker/org.cojen.maker.ClassMaker-1(0).class; unimplemented methods: [int applyAsInt(long)]
