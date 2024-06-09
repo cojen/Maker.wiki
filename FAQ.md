@@ -9,7 +9,7 @@ ClassMaker writing to /tmp/ClassMaker/org.cojen.maker.ClassMaker-1(0).class
 If the class isn't abstract but it still has abstract methods, the message also reports which methods still need to be implemented.
 
 ```
-ClassMaker writing to /tmp/ClassMaker/org.cojen.maker.ClassMaker-1(0).class; unimplemented methods: [int applyAsInt(long)]
+ClassMaker writing to /tmp/ClassMaker/Test-1(0).class; unimplemented methods: [int applyAsInt(long)]
 ```
 
 The debug option also disables this check: `java.lang.IllegalStateException: Accessing an unassigned variable`. In doing so, an unverifiable class is generated, and a class file is written which can be inspected with a disassembler or decompiler.
