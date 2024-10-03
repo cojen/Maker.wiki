@@ -140,7 +140,8 @@ With BCEL:
         // Little trick in order not to save exception object temporarily
         il.append(InstructionConst.SWAP);
 
-        il.append(factory.createInvoke("java.io.PrintStream", "println", Type.VOID, new Type[]{Type.OBJECT}, Const.INVOKEVIRTUAL));
+        il.append(factory.createInvoke("java.io.PrintStream", "println", Type.VOID,
+                                       new Type[]{Type.OBJECT}, Const.INVOKEVIRTUAL));
         il.append(InstructionConst.RETURN);
         mg.addExceptionHandler(try_start, try_end, handler, new ObjectType("java.io.IOException"));
 
