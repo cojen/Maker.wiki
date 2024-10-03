@@ -242,7 +242,9 @@ With ASM:
         mv.visitInvokeDynamicInsn("makeConcatWithConstants", "(Ljava/lang/String;)Ljava/lang/String;",
                                   new Handle(H_INVOKESTATIC, "java/lang/invoke/StringConcatFactory",
                                              "makeConcatWithConstants",
-                                             "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;",
+                                             "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;" +
+                                             "Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)" +
+                                             "Ljava/lang/invoke/CallSite;",
                                              false),
                                   new Object[]{"Hello, \u0001"});
         mv.visitMethodInsn(INVOKEVIRTUAL, "java/io/PrintStream", "println", "(Ljava/lang/String;)V", false);
