@@ -1,6 +1,6 @@
 Sometimes it's necessary for a dynamically generated class to have access to packages which aren't exported by the module which is creating it. Such packages might contain implementation-specific features, and requiring that they be exported would be inconvenient. Note that this is an issue only when using the Java module system, which provides stronger access controls. Without modules, implementation packages are effectively public, and are therefore accessible by generated classes.
 
-To enable access to these packages when using the module system, the class which is generating the new class must add module exports beforehand.
+To enable access to these packages when using the module system, the code which is generating the new class must add module exports beforehand.
 
 ```java
 // The maker for the class being generated.
