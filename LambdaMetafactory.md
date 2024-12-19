@@ -43,9 +43,10 @@ The following code generates a complete class which can run the example.
             mm.param(0).invoke("run");
         }
 
-        // Define a private "desugared" lambda implementation method.
+        // Define a private "desugared" lambda implementation method. Mark it as synthetic to help
+        // Java decompilers understand what's going on.
         {
-            MethodMaker mm = cm.addMethod(void.class, "lambda$hello$0").private_().static_();
+            MethodMaker mm = cm.addMethod(void.class, "lambda$hello$0").private_().static_().synthetic();
             mm.var(System.class).field("out").invoke("println", "hello, world");
         }
 
