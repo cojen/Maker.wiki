@@ -260,4 +260,99 @@ With ASM:
     }
 ```
 
- Also see [JEP-484](https://github.com/cojen/Maker/wiki/JEP-484).
+With the [Class-File API](https://github.com/cojen/Maker/wiki/JEP-484):
+```java
+    public static void main(String[] args) throws Exception {
+        byte[] bytes = ClassFile.of().build(ClassDesc.of("classfile.HelloWorld"), (ClassBuilder cb) -> {
+            cb.withFlags(ClassFile.ACC_PUBLIC);
+
+            // Make the 'main' method.
+            cb.withMethod
+                ("main", MethodTypeDesc.of(ConstantDescs.CD_void,
+                                           ConstantDescs.CD_String.arrayType()),
+                 ClassFile.ACC_PUBLIC | ClassFile.ACC_STATIC,
+                 (MethodBuilder mb) -> mb.withCode((CodeBuilder b) -> {
+                     // Access System.in, wrap it in a BufferedReader, and assign to variable 1 (in).
+                         ClassDesc brDesc = ClassDesc.of("java.io.BufferedReader");
+                         b.new_(brDesc);
+                         b.dup();
+                         ClassDesc isrDesc = ClassDesc.of("java.io.InputStreamReader");
+                         b.new_(isrDesc);
+                         b.dup();
+                         ClassDesc sysDesc = ClassDesc.of("java.lang.System");
+                         ClassDesc isDesc = ClassDesc.of("java.io.InputStream");
+                         b.getstatic(sysDesc, "in", isDesc);
+                         b.invokespecial(isrDesc, "<init>",
+                                         MethodTypeDesc.of(ConstantDescs.CD_void, isDesc));
+                         b.invokespecial(brDesc, "<init>",
+                                         MethodTypeDesc.of(ConstantDescs.CD_void,
+                                                           ClassDesc.of("java.io.Reader")));
+                         b.astore(1);
+
+                         // Create local variable 2 (name), initially set to null.
+                         b.aconst_null();
+                         b.astore(2);
+
+                         // Print the initial message and read the response.
+                         ClassDesc psDesc = ClassDesc.of("java.io.PrintStream");
+                         ClassDesc strDesc = ClassDesc.of("java.lang.String");
+                         b.trying((CodeBuilder.BlockCodeBuilder tb) -> {
+                             tb.getstatic(sysDesc, "out", psDesc);
+                             tb.loadConstant("Please enter your name> ");
+                             tb.invokevirtual(psDesc, "print",
+                                              MethodTypeDesc.of(ConstantDescs.CD_void, strDesc));
+                             tb.aload(1);
+                             tb.invokevirtual(brDesc, "readLine", MethodTypeDesc.of(strDesc));
+                             tb.astore(2);
+                         }, (CodeBuilder.CatchBuilder cb2) -> 
+                             cb2.catching(ClassDesc.of("java.io.IOException"),
+                                          (CodeBuilder.BlockCodeBuilder cb3) -> {
+                                              cb3.astore(3);
+                                              cb3.getstatic(sysDesc, "out", psDesc);
+                                              cb3.aload(3);
+                                              cb3.invokevirtual
+                                                  (psDesc, "println",
+                                                   MethodTypeDesc.of(ConstantDescs.CD_void,
+                                                                     ConstantDescs.CD_Object));
+                                              cb3.return_();
+                                          })
+                         );
+
+                         // Print the hello message.
+                         b.getstatic(sysDesc, "out", psDesc);
+                         b.aload(2);
+                         DirectMethodHandleDesc bootDesc = MethodHandleDesc.ofMethod
+                             (DirectMethodHandleDesc.Kind.STATIC,
+                              ClassDesc.of("java.lang.invoke.StringConcatFactory"),
+                              "makeConcatWithConstants",
+                              MethodTypeDesc.of
+                              (ClassDesc.of("java.lang.invoke.CallSite"),
+                               ClassDesc.of("java.lang.invoke.MethodHandles$Lookup"),
+                               strDesc,
+                               ClassDesc.of("java.lang.invoke.MethodType"),
+                               strDesc,
+                               ConstantDescs.CD_Object.arrayType()));
+                         b.invokedynamic(DynamicCallSiteDesc.of(bootDesc, "makeConcatWithConstants",
+                                                                MethodTypeDesc.of(strDesc, strDesc),
+                                                                "Hello, \u0001"));
+                         b.invokevirtual(psDesc, "println",
+                                         MethodTypeDesc.of(ConstantDescs.CD_void, strDesc));
+
+                         b.return_();
+                     }));
+
+            // Make the default public constructor.
+            cb.withMethod("<init>", MethodTypeDesc.of(ConstantDescs.CD_void), ClassFile.ACC_PUBLIC,
+                          (MethodBuilder mb) -> mb.withCode((CodeBuilder b) -> {
+                              b.aload(0);
+                              b.invokespecial(ConstantDescs.CD_Object, "<init>",
+                                              MethodTypeDesc.of(ConstantDescs.CD_void));
+                              b.return_();
+                          }));
+        });
+
+        // Load the class and invoke the main method.
+        Class<?> clazz = MethodHandles.lookup().defineClass(bytes);
+        clazz.getMethod("main", String[].class).invoke(null, (Object) args);
+    }
+```
