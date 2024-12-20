@@ -263,7 +263,7 @@ With ASM:
 With the [Class-File API](https://github.com/cojen/Maker/wiki/JEP-484):
 ```java
     public static void main(String[] args) throws Exception {
-        byte[] bytes = ClassFile.of().build(ClassDesc.of("classfile.HelloWorld"), (ClassBuilder cb) -> {
+        byte[] bytes = ClassFile.of().build(ClassDesc.of("HelloWorld"), (ClassBuilder cb) -> {
             cb.withFlags(ClassFile.ACC_PUBLIC);
 
             // Make the 'main' method.
