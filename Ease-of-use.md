@@ -66,7 +66,7 @@ Here's how to use Cojen/Maker to generate and directly run the example:
 
 For comparison, what follows is the BCEL code which generates the example and writes it to a file. It should be apparent that the code is much larger because it requires explicit JVM instructions and operand stack manipulation. Cojen/Maker is easier because this complexity is completely hidden. In fact, no knowledge of the JVM specification is required at all.
 
-With BCEL:
+## With BCEL
 
 ```java
     public static void main(final String[] argv) {
@@ -190,7 +190,7 @@ With BCEL:
     }
 ```
 
-With ASM:
+## With ASM
 
 ```java
     public static void main(String[] argv) throws Exception {
@@ -260,7 +260,7 @@ With ASM:
     }
 ```
 
-With the [Class-File API](https://github.com/cojen/Maker/wiki/JEP-484):
+## With the [Class-File API](https://github.com/cojen/Maker/wiki/JEP-484)
 ```java
     public static void main(String[] args) throws Exception {
         byte[] bytes = ClassFile.of().build(ClassDesc.of("HelloWorld"), (ClassBuilder cb) -> {
