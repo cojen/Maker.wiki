@@ -11,7 +11,7 @@ With Cojen/Maker, dynamically generated classes are grouped together by package 
 
 In order for classes to be unloaded, group them accordingly, and then the entire group of classes can be unloaded when no longer referenced. In the extreme case, a distinct group can be used for each class, but this tends to have higher space overhead.
 
-When making a class with a [`lookup`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/invoke/MethodHandles.Lookup.html), the class is defined in the class loader of the lookup class, and so there's less control over class unloading, unless the class loader happens to be managed by Cojen/Maker itself. If the `lookup` was obtained from a class which was loaded by the system class loader, then the generated class almost certainly will never be unloaded.
+When making a class with a [`lookup`](https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/lang/invoke/MethodHandles.Lookup.html), the class is defined in the class loader of the lookup class, and so there's less control over class unloading, unless the class loader happens to be managed by Cojen/Maker itself. If the `lookup` was obtained from a class which was loaded by the system class loader, then the generated class almost certainly will never be unloaded.
 
 When testing that classes are being properly unloaded, be aware that soft references can cause seemingly unreferenced classes to linger even after running a full GC. Run with `-XX:SoftRefLRUPolicyMSPerMB=0` to allow soft references to be cleared more aggressively, and run with `-verbose:class` to observe class unloading.
 
