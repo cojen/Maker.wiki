@@ -1,4 +1,4 @@
-The LambdaMetafactory class is used to bootstrap dynamic methods for Java lambda functions. It's one of the more complex features of the "indy" framework, but this example provides a starting point.
+The [LambdaMetafactory](https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/lang/invoke/LambdaMetafactory.html) class is used to bootstrap dynamic methods for Java lambda functions. It's one of the more complex features of the "indy" framework, but this example provides a starting point.
 
 Consider this Java code which invokes a lambda function:
 
