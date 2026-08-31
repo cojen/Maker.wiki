@@ -1,3 +1,5 @@
+The easiest way to create a lambda function is to call the [addLambdaFunction](https://cojen.github.io/Maker/javadoc/org.cojen.maker/org/cojen/maker/ClassMaker.html#addLambdaFunction(java.lang.Object,java.lang.Object,java.lang.String,java.lang.Object...)) method, available in version 2.9.0. The rest of this page describes how to do this manually.
+
 The [LambdaMetafactory](https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/lang/invoke/LambdaMetafactory.html) class is used to bootstrap dynamic methods for Java lambda functions. It's one of the more complex features of the "indy" framework, but this example provides a starting point.
 
 Consider this Java code which invokes a lambda function:
