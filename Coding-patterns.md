@@ -53,6 +53,17 @@ a.ifGe(b, else_); // flipped from < to >=
 else_.here();
 ```
 
+Note that flipping the condition isn't safe for floating point comparisons, since it affects `NaN` handling. A longer form must be used:
+
+```java
+Label then = mm.label();
+a.ifLt(b, then);
+Label cont = mm.label().goto_();
+then.here();
+<code>
+cont.here();
+```
+
 If-else statement
 -----------------
 
