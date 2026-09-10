@@ -259,20 +259,7 @@ for (int i = 0; i < 10; i++) {
 }
 ```
 
-This is first logically translated to this:
-
-```java
-int i = 0;
-while (i < 10) {
-    <code>
-    if (a >= b) {
-        <more code>
-    }
-    i++;
-}
-```
-
-And then it can be translated using the usual if and loop patterns:
+Here's how it can be implemented:
 
 ```java
 MethodMethod mm = ...
@@ -282,9 +269,9 @@ Variable i = mm.var(int.class).set(0);
 Label start = mm.label().here();
 Label end = mm.label();
 Label cont = mm.label();
-i.ifGe(10, end); // flipped from < to >=
+i.lt(10).ifFalse(end);
 <code>
-a.ifLt(b, cont); // flipped back to original condition
+a.ifLt(b, cont);
 <more code>
 cont.here();
 i.inc(1);
