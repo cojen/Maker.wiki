@@ -55,7 +55,14 @@ then.here();
 cont.here();
 ```
 
-A shorter form is possible by flipping the `if` condition, but doing so can break floating point NaN comparisons.
+A shorter form is possible by flipping the `if` condition, but doing so can break floating point NaN comparisons. Use this form instead:
+
+```java
+Label cont = mm.label();
+a.lt(b).ifFalse(cont);
+<code>
+cont.here();
+```
 
 If-else statement
 -----------------
