@@ -55,7 +55,7 @@ then.here();
 cont.here();
 ```
 
-A shorter form is possible by flipping the `if` condition, but doing so can break floating point NaN comparisons. Use this form instead:
+A shorter form is possible by flipping the `if` condition, but doing so can break floating point `NaN` comparisons. Use this form instead:
 
 ```java
 Label cont = mm.label();
@@ -215,16 +215,14 @@ while (a < b) {
 }
 ```
 
-This is similar to the generic loop, but with a flipped condition and one code section:
+This can be implemented like the generic loop, but with a flipped condition and one code section. However, as mentioned earlier, flipping the condition can break `NaN` comparisons. This form is safer:
 
-
-```java
 MethodMethod mm = ...
 Variable a, b = ...
 
 Label start = mm.label().here();
 Label end = mm.label();
-a.ifGe(b, end); // flipped from < to >=
+a.lt().ifFalse(end);
 <code>
 mm.goto_(start);
 end.here();
