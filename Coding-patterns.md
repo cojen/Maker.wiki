@@ -217,6 +217,7 @@ while (a < b) {
 
 This can be implemented like the generic loop, but with a flipped condition and one code section. However, as mentioned earlier, flipping the condition can break `NaN` comparisons. This form is safer:
 
+```
 MethodMethod mm = ...
 Variable a, b = ...
 
