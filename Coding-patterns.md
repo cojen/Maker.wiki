@@ -44,16 +44,7 @@ a.ifLt(b, () -> {
 });
 ```
 
-The more generic technique uses explicit labels, which requires that the `if` condition be flipped:
-
-```java
-Label else_ = mm.label();
-a.ifGe(b, else_); // flipped from < to >=
-<code>
-else_.here();
-```
-
-Note that flipping the condition isn't safe for floating point comparisons, since it affects `NaN` handling. A longer form must be used:
+The more generic technique uses explicit labels:
 
 ```java
 Label then = mm.label();
@@ -64,14 +55,16 @@ then.here();
 cont.here();
 ```
 
+A shorter form is possible by flipping the `if` condition, but doing so can break floating point NaN comparisons.
+
 If-else statement
 -----------------
 
 ```java
 if (a < b) {
-    <code>
+    <then code>
 } else {
-    <more code>
+    <else code>
 }
 ```
 Like the regular `if` statement, a convenience method can be used which relies on lambda functions:
@@ -81,33 +74,21 @@ MethodMethod mm = ...
 Variable a, b = ...
 
 a.ifLt(b, () -> {
-    <code>
+    <then code>
 }, () -> {
-    <more code>
+    <else code>
 });
 ```
 
-When using explicit labels, the flipped `if` condition pattern can be used here too:
-
-```java
-Label else_ = mm.label();
-a.ifGe(b, else_); // flipped from < to >=
-<code>
-Label cont = mm.label().goto_();
-else_.here();
-<more code>
-cont.here();
-```
-
-The original `if` condition can also remain the same, but then the code sections must be swapped:
+When using explicit labels, a longer form can be used:
 
 ```java
 Label then = mm.label();
 a.ifLt(b, then);
-<more code>
+<else code>
 Label cont = mm.label().goto_();
 then.here();
-<code>
+<then code>
 cont.here();
 ```
 
@@ -191,7 +172,7 @@ while (true) {
 }
 ```
 
-Note that the `if` condition doesn't need to be flipped to break out of the loop:
+And here's how to generate it:
 
 ```java
 MethodMethod mm = ...
@@ -239,7 +220,7 @@ do {
 } while (a < b);
 ```
 
-This is the simplest loop to translate. There's only one label, and the condition isn't flipped:
+This is the simplest loop to translate:
 
 ```java
 MethodMethod mm = ...
