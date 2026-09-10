@@ -92,6 +92,18 @@ then.here();
 cont.here();
 ```
 
+To avoid having to reorder the `then` and `else` sections, do this:
+
+```java
+Label else_ = mm.label();
+a.lt(b).ifFalse(else_);
+<then code>
+Label cont = mm.label().goto_();
+else_.here();
+<else code>
+cont.here();
+```
+
 Short-circuit logical operations
 ====
 
